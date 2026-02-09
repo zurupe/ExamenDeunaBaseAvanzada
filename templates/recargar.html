@@ -1,0 +1,162 @@
+{% extends 'layout.html' %}
+
+{% block title %}Recargar - DEUNA{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 80px; height: 80px; background: rgba(34, 197, 94, 0.2);">
+                    <i class="bi bi-plus-circle" style="font-size: 2.5rem; color: #22C55E;"></i>
+                </div>
+                <h3 class="mb-1">Recargar Saldo</h3>
+                <p class="text-muted">Añade fondos a tu billetera</p>
+            </div>
+
+            <!-- Current Balance -->
+            <div class="card mb-4" style="background: rgba(34, 197, 94, 0.15);">
+                <div class="card-body py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-muted">Saldo actual</span>
+                        <strong class="fs-5">${{ "%.2f"|format(cuenta.saldo) }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('recargar') }}" id="formRecargar">
+                        <!-- Monto -->
+                        <div class="mb-4">
+                            <label for="monto" class="form-label">
+                                <i class="bi bi-currency-dollar me-2"></i>Monto a recargar
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text"
+                                    style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); color: #fff;">$</span>
+                                <input type="number" class="form-control" id="monto" name="monto" min="1" step="0.01"
+                                    placeholder="0.00" required>
+                            </div>
+                        </div>
+
+                        <!-- Montos Rápidos -->
+                        <div class="mb-4">
+                            <label class="form-label text-muted">Montos sugeridos</label>
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-deuna-outline w-100 quick-amount"
+                                        data-amount="10">$10</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-deuna-outline w-100 quick-amount"
+                                        data-amount="25">$25</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-deuna-outline w-100 quick-amount"
+                                        data-amount="50">$50</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-deuna-outline w-100 quick-amount"
+                                        data-amount="100">$100</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-deuna-outline w-100 quick-amount"
+                                        data-amount="200">$200</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-deuna-outline w-100 quick-amount"
+                                        data-amount="500">$500</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preview -->
+                        <div class="mb-4 p-3 rounded" id="previewSaldo"
+                            style="background: rgba(34, 197, 94, 0.1); display: none;">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-calculator me-2"></i>Nuevo saldo:</span>
+                                <strong id="nuevoSaldo" class="fs-4" style="color: #22C55E;">$0.00</strong>
+                            </div>
+                        </div>
+
+                        <!-- Descripción -->
+                        <div class="mb-4">
+                            <label for="descripcion" class="form-label">
+                                <i class="bi bi-tag me-2"></i>Concepto (opcional)
+                            </label>
+                            <input type="text" class="form-control" id="descripcion" name="descripcion"
+                                placeholder="Ej: Recarga desde banco" maxlength="200">
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg" id="btnRecargar"
+                                style="background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%); border: none; color: #fff;">
+                                <i class="bi bi-plus-circle me-2"></i>Recargar
+                            </button>
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-deuna-outline">
+                                Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Info -->
+            <div class="card mt-4" style="background: rgba(255, 255, 255, 0.05);">
+                <div class="card-body">
+                    <h6 class="mb-3"><i class="bi bi-info-circle me-2"></i>Métodos de recarga</h6>
+                    <ul class="mb-0 ps-3 text-muted small">
+                        <li>Transferencia bancaria</li>
+                        <li>Depósito en agencias</li>
+                        <li>Tarjeta de débito/crédito</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const quickBtns = document.querySelectorAll('.quick-amount');
+        const montoInput = document.getElementById('monto');
+        const previewSaldo = document.getElementById('previewSaldo');
+        const nuevoSaldoSpan = document.getElementById('nuevoSaldo');
+        const saldoActual = parseFloat("{{ cuenta.saldo }}");
+        const form = document.getElementById('formRecargar');
+        const btnRecargar = document.getElementById('btnRecargar');
+
+        quickBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                montoInput.value = this.dataset.amount;
+                actualizarPreview();
+            });
+        });
+
+        montoInput.addEventListener('input', actualizarPreview);
+
+        function actualizarPreview() {
+            const monto = parseFloat(montoInput.value) || 0;
+            if (monto > 0) {
+                const nuevo = saldoActual + monto;
+                nuevoSaldoSpan.textContent = '$' + nuevo.toFixed(2);
+                previewSaldo.style.display = 'block';
+            } else {
+                previewSaldo.style.display = 'none';
+            }
+        }
+
+        form.addEventListener('submit', function () {
+            btnRecargar.disabled = true;
+            btnRecargar.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Procesando...';
+        });
+    });
+</script>
+{% endblock %}

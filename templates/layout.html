@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DEUNA{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deuna-primary: #6B21A8;
+            --deuna-secondary: #9333EA;
+            --deuna-accent: #A855F7;
+            --deuna-light: #F3E8FF;
+            --deuna-dark: #1E1B4B;
+            --deuna-gradient: linear-gradient(135deg, #6B21A8 0%, #9333EA 50%, #A855F7 100%);
+            --deuna-gradient-dark: linear-gradient(135deg, #1E1B4B 0%, #3B0764 100%);
+        }
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--deuna-gradient-dark);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(107, 33, 168, 0.95) !important;
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: #fff !important;
+            letter-spacing: -1px;
+        }
+
+        .navbar-brand span {
+            color: #A855F7;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            padding: 10px 20px !important;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff !important;
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(107, 33, 168, 0.3);
+        }
+
+        .card-deuna {
+            background: var(--deuna-gradient);
+            border: none;
+        }
+
+        /* Botones */
+        .btn-deuna {
+            background: var(--deuna-gradient);
+            border: none;
+            padding: 14px 35px;
+            font-weight: 600;
+            border-radius: 14px;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-deuna:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(147, 51, 234, 0.5);
+            color: #fff;
+        }
+
+        .btn-deuna-outline {
+            background: transparent;
+            border: 2px solid var(--deuna-accent);
+            color: var(--deuna-accent);
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-deuna-outline:hover {
+            background: var(--deuna-accent);
+            color: #fff;
+        }
+
+        /* Forms */
+        .form-control,
+        .form-select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--deuna-accent);
+            color: #fff;
+            box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-select option {
+            background: var(--deuna-dark);
+            color: #fff;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 8px;
+        }
+
+        /* Balance Card */
+        .balance-card {
+            background: var(--deuna-gradient);
+            border-radius: 24px;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .balance-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .balance-amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .account-number {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: monospace;
+        }
+
+        /* Quick Actions */
+        .quick-action {
+            text-align: center;
+            padding: 25px 15px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #fff;
+            display: block;
+        }
+
+        .quick-action:hover {
+            background: rgba(168, 85, 247, 0.3);
+            transform: translateY(-5px);
+            color: #fff;
+        }
+
+        .quick-action i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .quick-action span {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Transactions */
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.3rem;
+        }
+
+        .transaction-icon.in {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22C55E;
+        }
+
+        .transaction-icon.out {
+            background: rgba(239, 68, 68, 0.2);
+            color: #EF4444;
+        }
+
+        .transaction-info {
+            flex: 1;
+        }
+
+        .transaction-title {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .transaction-date {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .transaction-amount {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .transaction-amount.positive {
+            color: #22C55E;
+        }
+
+        .transaction-amount.negative {
+            color: #EF4444;
+        }
+
+        /* Alerts */
+        .alert {
+            border-radius: 14px;
+            border: none;
+            font-weight: 500;
+        }
+
+        /* Avatar */
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--deuna-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Login Page */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            max-width: 420px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 45px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .login-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 35px;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px 0;
+            margin-top: 50px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    {% if current_user %}
+    <!-- Navbar (solo para usuarios logueados) -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('dashboard') }}">
+                DE<span>UNA</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}"
+                            href="{{ url_for('dashboard') }}">
+                            <i class="bi bi-house-door me-1"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'transferir' %}active{% endif %}"
+                            href="{{ url_for('transferir') }}">
+                            <i class="bi bi-send me-1"></i>Enviar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'recargar' %}active{% endif %}"
+                            href="{{ url_for('recargar') }}">
+                            <i class="bi bi-plus-circle me-1"></i>Recargar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'historial' %}active{% endif %}"
+                            href="{{ url_for('historial') }}">
+                            <i class="bi bi-clock-history me-1"></i>Historial
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown ms-3">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#"
+                            data-bs-toggle="dropdown">
+                            <div class="user-avatar me-2">{{ current_user.nombre[0] }}</div>
+                            {{ current_user.nombre.split()[0] }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" style="background: var(--deuna-dark);">
+                            <li><a class="dropdown-item text-white" href="{{ url_for('perfil') }}"><i
+                                        class="bi bi-person me-2"></i>Mi Perfil</a></li>
+                            <li>
+                                <hr class="dropdown-divider" style="border-color: rgba(255,255,255,0.1);">
+                            </li>
+                            <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}"><i
+                                        class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="container mt-4">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {% if category == 'success' %}
+            <i class="bi bi-check-circle me-2"></i>
+            {% elif category == 'danger' %}
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {% elif category == 'warning' %}
+            <i class="bi bi-exclamation-circle me-2"></i>
+            {% else %}
+            <i class="bi bi-info-circle me-2"></i>
+            {% endif %}
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    {% block content %}{% endblock %}
+
+    {% if current_user %}
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="mb-0">DEUNA Clone - Examen 3er Parcial | Base de Datos Avanzada 2024</p>
+        </div>
+    </footer>
+    {% endif %}
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

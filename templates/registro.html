@@ -1,0 +1,78 @@
+{% extends 'layout.html' %}
+
+{% block title %}Crear Cuenta - DEUNA{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-logo">DE<span style="color: #A855F7;">UNA</span></div>
+        <p class="login-subtitle">Crea tu cuenta gratis</p>
+
+        <form method="POST" action="{{ url_for('registro') }}" id="formRegistro">
+            <div class="mb-3">
+                <label for="nombre" class="form-label">
+                    <i class="bi bi-person me-2"></i>Nombre Completo
+                </label>
+                <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Juan Pérez" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">
+                    <i class="bi bi-envelope me-2"></i>Email
+                </label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="tu@email.com" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="telefono" class="form-label">
+                    <i class="bi bi-phone me-2"></i>Teléfono
+                </label>
+                <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="0991234567" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">
+                    <i class="bi bi-lock me-2"></i>Contraseña
+                </label>
+                <input type="password" class="form-control" id="password" name="password"
+                    placeholder="Mínimo 6 caracteres" minlength="6" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="confirmar" class="form-label">
+                    <i class="bi bi-lock-fill me-2"></i>Confirmar Contraseña
+                </label>
+                <input type="password" class="form-control" id="confirmar" name="confirmar"
+                    placeholder="Repite tu contraseña" required>
+            </div>
+
+            <div class="d-grid gap-3">
+                <button type="submit" class="btn btn-deuna btn-lg">
+                    <i class="bi bi-person-plus me-2"></i>Crear Cuenta
+                </button>
+            </div>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="text-muted mb-0">¿Ya tienes cuenta?</p>
+            <a href="{{ url_for('login') }}" class="btn btn-deuna-outline mt-2">
+                Iniciar Sesión
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('formRegistro').addEventListener('submit', function (e) {
+        const password = document.getElementById('password').value;
+        const confirmar = document.getElementById('confirmar').value;
+
+        if (password !== confirmar) {
+            e.preventDefault();
+            alert('Las contraseñas no coinciden');
+        }
+    });
+</script>
+{% endblock %}

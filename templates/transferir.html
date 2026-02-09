@@ -1,0 +1,125 @@
+{% extends 'layout.html' %}
+
+{% block title %}Enviar Dinero - DEUNA{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                    style="width: 80px; height: 80px; background: rgba(168, 85, 247, 0.2);">
+                    <i class="bi bi-send" style="font-size: 2.5rem; color: #A855F7;"></i>
+                </div>
+                <h3 class="mb-1">Enviar Dinero</h3>
+                <p class="text-muted">Transfiere a cualquier cuenta DEUNA</p>
+            </div>
+
+            <!-- Balance Info -->
+            <div class="card mb-4" style="background: rgba(168, 85, 247, 0.15);">
+                <div class="card-body py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-muted">Saldo disponible</span>
+                        <strong class="fs-5">${{ "%.2f"|format(cuenta.saldo) }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('transferir') }}" id="formTransferir">
+                        <!-- Destinatario -->
+                        <div class="mb-4">
+                            <label for="destinatario" class="form-label">
+                                <i class="bi bi-person me-2"></i>Email o Teléfono del destinatario
+                            </label>
+                            <input type="text" class="form-control" id="destinatario" name="destinatario"
+                                placeholder="ejemplo@email.com o 0991234567" required>
+                            <div class="form-text text-muted">Ingresa el email o teléfono del destinatario</div>
+                        </div>
+
+                        <!-- Monto -->
+                        <div class="mb-4">
+                            <label for="monto" class="form-label">
+                                <i class="bi bi-currency-dollar me-2"></i>Monto a enviar
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text"
+                                    style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); color: #fff;">$</span>
+                                <input type="number" class="form-control" id="monto" name="monto" min="0.01" step="0.01"
+                                    max="{{ cuenta.saldo }}" placeholder="0.00" required>
+                            </div>
+                        </div>
+
+                        <!-- Montos Rápidos -->
+                        <div class="mb-4">
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-sm btn-deuna-outline quick-amount"
+                                    data-amount="5">$5</button>
+                                <button type="button" class="btn btn-sm btn-deuna-outline quick-amount"
+                                    data-amount="10">$10</button>
+                                <button type="button" class="btn btn-sm btn-deuna-outline quick-amount"
+                                    data-amount="20">$20</button>
+                                <button type="button" class="btn btn-sm btn-deuna-outline quick-amount"
+                                    data-amount="50">$50</button>
+                                <button type="button" class="btn btn-sm btn-deuna-outline quick-amount"
+                                    data-amount="100">$100</button>
+                            </div>
+                        </div>
+
+                        <!-- Descripción -->
+                        <div class="mb-4">
+                            <label for="descripcion" class="form-label">
+                                <i class="bi bi-chat-text me-2"></i>Mensaje (opcional)
+                            </label>
+                            <input type="text" class="form-control" id="descripcion" name="descripcion"
+                                placeholder="Ej: Pago de almuerzo" maxlength="200">
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-deuna btn-lg" id="btnEnviar">
+                                <i class="bi bi-send me-2"></i>Enviar Dinero
+                            </button>
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-deuna-outline">
+                                Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const quickBtns = document.querySelectorAll('.quick-amount');
+        const montoInput = document.getElementById('monto');
+        const form = document.getElementById('formTransferir');
+        const btnEnviar = document.getElementById('btnEnviar');
+        const saldoMax = parseFloat("{{ cuenta.saldo }}");
+
+        quickBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                montoInput.value = this.dataset.amount;
+            });
+        });
+
+        form.addEventListener('submit', function (e) {
+            const monto = parseFloat(montoInput.value);
+            if (monto > saldoMax) {
+                e.preventDefault();
+                alert('Saldo insuficiente. Disponible: $' + saldoMax.toFixed(2));
+                return;
+            }
+            btnEnviar.disabled = true;
+            btnEnviar.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Enviando...';
+        });
+    });
+</script>
+{% endblock %}

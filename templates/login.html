@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+
+{% block title %}Iniciar Sesión - DEUNA{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-logo">DE<span style="color: #A855F7;">UNA</span></div>
+        <p class="login-subtitle">Ingresa a tu cuenta</p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="mb-4">
+                <label for="email_or_phone" class="form-label">
+                    <i class="bi bi-person me-2"></i>Email o Teléfono
+                </label>
+                <input type="text" class="form-control" id="email_or_phone" name="email_or_phone"
+                    placeholder="tu@email.com o 0991234567" required autofocus>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label">
+                    <i class="bi bi-lock me-2"></i>Contraseña
+                </label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="••••••••"
+                    required>
+            </div>
+
+            <div class="d-grid gap-3 mt-4">
+                <button type="submit" class="btn btn-deuna btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión
+                </button>
+            </div>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="text-muted mb-0">¿No tienes cuenta?</p>
+            <a href="{{ url_for('registro') }}" class="btn btn-deuna-outline mt-2">
+                Crear Cuenta
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

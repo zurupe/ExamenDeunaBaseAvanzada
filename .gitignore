@@ -1,0 +1,28 @@
+# Python Caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+dist/
+build/
+
+# Database
+# Ignoramos la base de datos local ya que se genera con seed_data.py
+banco.db
+
+# Logs
+logs/
+*.log
+
+# IDEs
+.vscode/
+.idea/
+
+# OS specific
+.DS_Store
+Thumbs.db

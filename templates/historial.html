@@ -1,0 +1,105 @@
+{% extends 'layout.html' %}
+
+{% block title %}Historial - DEUNA{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="mb-1"><i class="bi bi-clock-history me-2"></i>Historial</h3>
+            <p class="text-muted mb-0">Todos tus movimientos</p>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card mb-4">
+        <div class="card-body py-3">
+            <form method="GET" action="{{ url_for('historial') }}" class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label small text-muted">Desde</label>
+                    <input type="date" class="form-control form-control-sm" name="fecha_inicio"
+                        value="{{ filtros.fecha_inicio or '' }}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small text-muted">Hasta</label>
+                    <input type="date" class="form-control form-control-sm" name="fecha_fin"
+                        value="{{ filtros.fecha_fin or '' }}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small text-muted">Tipo</label>
+                    <select class="form-select form-select-sm" name="tipo">
+                        <option value="">Todos</option>
+                        <option value="RECARGA" {% if filtros.tipo=='RECARGA' %}selected{% endif %}>Recargas</option>
+                        <option value="TRANSFERENCIA" {% if filtros.tipo=='TRANSFERENCIA' %}selected{% endif %}>
+                            Transferencias</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-deuna btn-sm w-100">
+                        <i class="bi bi-search me-1"></i>Filtrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Transactions List -->
+    <div class="card">
+        <div class="card-body p-0">
+            {% if transacciones %}
+            {% for trans in transacciones %}
+            <div class="transaction-item px-4">
+                <div
+                    class="transaction-icon {% if trans.tipo == 'RECARGA' or (trans.tipo == 'TRANSFERENCIA' and trans.cuenta_destino_id == cuenta.id) %}in{% else %}out{% endif %}">
+                    {% if trans.tipo == 'RECARGA' %}
+                    <i class="bi bi-arrow-down"></i>
+                    {% elif trans.cuenta_destino_id == cuenta.id %}
+                    <i class="bi bi-arrow-down"></i>
+                    {% else %}
+                    <i class="bi bi-arrow-up"></i>
+                    {% endif %}
+                </div>
+                <div class="transaction-info">
+                    <div class="transaction-title">
+                        {% if trans.tipo == 'RECARGA' %}
+                        Recarga de saldo
+                        {% elif trans.cuenta_destino_id == cuenta.id %}
+                        Dinero recibido
+                        {% else %}
+                        Dinero enviado
+                        {% endif %}
+                    </div>
+                    <div class="transaction-date">
+                        {{ trans.fecha.strftime('%d %b %Y, %H:%M') }}
+                        {% if trans.descripcion %}
+                        <span class="ms-2 text-muted">• {{ trans.descripcion }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div
+                    class="transaction-amount {% if trans.tipo == 'RECARGA' or (trans.tipo == 'TRANSFERENCIA' and trans.cuenta_destino_id == cuenta.id) %}positive{% else %}negative{% endif %}">
+                    {% if trans.tipo == 'RECARGA' or trans.cuenta_destino_id == cuenta.id %}+{% else %}-{% endif %}${{
+                    "%.2f"|format(trans.monto) }}
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-inbox display-1 text-muted mb-3 d-block"></i>
+                <h5 class="text-muted">No hay movimientos</h5>
+                <p class="text-muted">Tus transacciones aparecerán aquí</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if transacciones %}
+    <div class="text-center mt-4">
+        <p class="text-muted small">
+            <i class="bi bi-shield-check me-1"></i>
+            Mostrando {{ transacciones|length }} transacciones
+        </p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
