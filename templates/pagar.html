@@ -1,0 +1,84 @@
+{% extends 'layout.html' %}
+
+{% block title %}Escanear QR - DEUNA{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="text-center mb-4">
+        <h4 class="fw-bold">Pagar con QR</h4>
+        <p class="text-muted">Encuadra el código QR para transferir</p>
+    </div>
+
+    <!-- Scanner Container -->
+    <div class="card mx-auto overflow-hidden shadow-sm"
+        style="max-width: 500px; border-radius: 20px; border: 2px solid #6366f1;">
+        <div id="reader" style="width: 100%;"></div>
+    </div>
+
+    <div id="result" class="mt-4 text-center d-none">
+        <div class="spinner-border text-deuna" role="status">
+            <span class="visually-hidden">Procesando...</span>
+        </div>
+        <p class="mt-2 fw-bold">Redirigiendo al pago...</p>
+    </div>
+
+    <div class="mt-4 text-center">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-deuna-outline px-4">
+            Volver al Inicio
+        </a>
+    </div>
+</div>
+
+<!-- HTML5 QR Code Library -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script>
+    function onScanSuccess(decodedText, decodedResult) {
+        // Detener el escáner al tener éxito
+        html5QrcodeScanner.clear();
+
+        // El decodedText debería ser el email del usuario
+        document.getElementById('result').classList.remove('d-none');
+
+        // Redirigir al formulario de transferencia con el email precargado
+        window.location.href = `{{ url_for('transferir') }}?d=${encodeURIComponent(decodedText)}`;
+    }
+
+    function onScanFailure(error) {
+        // Se puede ignorar el error de falla de lectura continua
+    }
+
+    let html5QrcodeScanner = new Html5QrcodeScanner(
+        "reader",
+        {
+            fps: 10,
+            qrbox: 250,
+            facingMode: "environment" // Forzar cámara trasera
+        },
+        /* verbose= */ false
+    );
+    html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+</script>
+
+<style>
+    #reader {
+        border: none !important;
+    }
+
+    #reader__scan_region {
+        background: #f8f9fa;
+    }
+
+    #reader video {
+        object-fit: cover;
+    }
+
+    #reader__dashboard_section_csr button {
+        background: #6366f1 !important;
+        border: none !important;
+        color: white !important;
+        padding: 5px 15px !important;
+        border-radius: 5px !important;
+        margin-top: 10px !important;
+    }
+</style>
+{% endblock %}

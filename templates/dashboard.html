@@ -27,23 +27,35 @@
     </div>
 
     <!-- Quick Actions -->
-    <div class="row g-3 mb-4">
+    <div class="row g-2 mb-4 text-center">
         <div class="col-4">
             <a href="{{ url_for('recargar') }}" class="quick-action">
                 <i class="bi bi-plus-circle" style="color: #22C55E;"></i>
-                <span>Recargar</span>
+                <span class="small">Recargar</span>
             </a>
         </div>
         <div class="col-4">
             <a href="{{ url_for('transferir') }}" class="quick-action">
                 <i class="bi bi-send" style="color: #A855F7;"></i>
-                <span>Enviar</span>
+                <span class="small">Enviar</span>
+            </a>
+        </div>
+        <div class="col-4">
+            <a href="{{ url_for('pagar_qr') }}" class="quick-action">
+                <i class="bi bi-qr-code-scan" style="color: #EA580C;"></i>
+                <span class="small">Escanear</span>
+            </a>
+        </div>
+        <div class="col-4">
+            <a href="{{ url_for('cobrar_qr') }}" class="quick-action">
+                <i class="bi bi-qr-code" style="color: #6366f1;"></i>
+                <span class="small">Mi QR</span>
             </a>
         </div>
         <div class="col-4">
             <a href="{{ url_for('historial') }}" class="quick-action">
                 <i class="bi bi-clock-history" style="color: #3B82F6;"></i>
-                <span>Historial</span>
+                <span class="small">Historial</span>
             </a>
         </div>
     </div>
@@ -106,7 +118,8 @@
                 <div>
                     <strong>Para recibir dinero</strong>
                     <p class="mb-0 text-muted small">Comparte tu email <strong>{{ cliente.email }}</strong> o teléfono
-                        <strong>{{ cliente.telefono }}</strong></p>
+                        <strong>{{ cliente.telefono }}</strong>
+                    </p>
                 </div>
             </div>
         </div>

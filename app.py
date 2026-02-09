@@ -182,6 +182,7 @@ def transferir():
     """Transferir dinero a otro usuario con validación de límites y estados."""
     cliente = get_current_user()
     cuenta_origen = cliente.cuenta_principal
+    destinatario_prefill = request.args.get('d', '')
     
     if request.method == 'POST':
         transaccion = None
@@ -291,7 +292,7 @@ def transferir():
                     pass
             flash('Error al procesar la transferencia.', 'danger')
     
-    return render_template('transferir.html', cuenta=cuenta_origen)
+    return render_template('transferir.html', cuenta=cuenta_origen, destinatario_prefill=destinatario_prefill)
 
 
 @app.route('/recargar', methods=['GET', 'POST'])
@@ -529,6 +530,18 @@ def inject_user():
     """Inyecta el usuario actual en todas las plantillas."""
     return {'current_user': get_current_user()}
 
+
+@app.route('/pagar_qr')
+@login_required
+def pagar_qr():
+    cliente = db.session.get(Cliente, session['user_id'])
+    return render_template('pagar.html', cliente=cliente)
+
+@app.route('/cobrar_qr')
+@login_required
+def cobrar_qr():
+    cliente = db.session.get(Cliente, session['user_id'])
+    return render_template('cobrar.html', cliente=cliente)
 
 if __name__ == '__main__':
     with app.app_context():
